@@ -1,0 +1,30 @@
+# Build
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+
+# Visual Studio
+.vs/
+*.user
+*.userosscache
+*.suo
+*.userprefs
+
+# SQLite — каждый клонирует репо и получает свою БД при первом запуске
+*.db
+*.db-shm
+*.db-wal
+
+# IDE / OS
+.idea/
+*.rsuser
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# User secrets
+secrets.json
+appsettings.*.local.json
