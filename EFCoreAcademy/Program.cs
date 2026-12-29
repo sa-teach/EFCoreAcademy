@@ -14,7 +14,24 @@ namespace EFCoreAcademy
             builder.Services.AddOpenApi();
 
             builder.Services.AddDbContext<AcademyContext>(options =>
-                options.UseSqlite("Data Source=academy.db"));
+            {
+                var databaseProvider = builder.Configuration.GetValue<string>("DatabaseProvider");
+                switch (databaseProvider)
+                {
+                    case "Sqlite":
+                        options.UseSqlite(builder.Configuration.GetConnectionString("Sqlite"));
+                        break;
+                    case "Postgres":
+                        options.UseNpgsql(builder.Configuration.GetConnectionString("Postgres"));
+                        break;
+                    case "SqlServer":
+                        options.UseSqlServer(builder.Configuration.GetConnectionString("SqlServer"));
+                        break;
+                    default:
+                        options.UseSqlite(builder.Configuration.GetConnectionString("Sqlite"));
+                        break;
+                }
+            });
 
             var app = builder.Build();
 
